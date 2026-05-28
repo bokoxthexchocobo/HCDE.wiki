@@ -1,5 +1,3 @@
-# Launcher Protocol
-
 This section is the implementation-level launcher/browser contract for HCDE.
 It documents how dedicated launch, master-list discovery, and per-server query
 work so third-party tools can interoperate without reverse engineering.
