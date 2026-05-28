@@ -1,5 +1,3 @@
-# Getting Started
-
 Quick paths into running and hosting HCDE. For full detail, use the wiki pages linked below.
 
 ## Install or build
