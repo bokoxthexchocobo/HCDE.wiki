@@ -1,5 +1,3 @@
-# Windows Launcher Updater
-
 HCDE includes a Windows updater flow in the launcher `About` tab.
 
 Scope:
