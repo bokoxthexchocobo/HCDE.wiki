@@ -1,5 +1,3 @@
-# Network Protocol
-
 During dedicated join, HCDE negotiates and uses multiple lanes:
 
 - connect negotiation magic: `HCD3` (service connect)
