@@ -1,7 +1,3 @@
-# HCDE Wiki
-
-How-to guides and reference documentation for HCDE.
-
 ## How-to
 
 - [Getting Started](Getting-Started) — build, host, and join a dedicated server
