@@ -34,8 +34,21 @@ Update safety guards:
 
 - download URL must be `https`
 - allowed hosts: `github.com`, `api.github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`
-- package must contain `hcde.exe` at payload root (or single top-level folder payload root)
+- package must contain both `hcde.exe` and `hcdeserv.exe` at payload root
+  (or in a single top-level folder)
 - refuses update if install target resolves to filesystem root
+- rejects archive entries with absolute paths, drive-qualified paths,
+  `.` / `..` segments, or colons in names before extraction
+
+Release checksums:
+
+- each release includes `SHA256SUMS.txt` alongside the runtime, compat,
+  and optional symbols assets
+- the updater downloads `SHA256SUMS.txt`, locates the selected runtime
+  asset entry, and verifies the SHA-256 of the downloaded payload before
+  extraction; mismatched hashes abort the update
+- `SHA256SUMS.txt` is produced by `tools/package-hcde-prerelease.ps1`
+  during packaging
 
 Updater files written under `<install dir>\backups`:
 
@@ -65,7 +78,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\path\to\HCDE\tools\verify
 This script validates:
 
 - release endpoint + asset selection
-- runtime package structure
+- `SHA256SUMS.txt` retrieval and asset hash verification
+- runtime package structure (both `hcde.exe` and `hcdeserv.exe` at payload root)
+- archive entry safety (absolute paths, drive-qualified paths,
+  `.` / `..` segments, colon-bearing names are all rejected)
 - success path (backup + replace)
 - failure path (rollback restore)
 - stale lock cleanup path
+
+For local-only checks without contacting GitHub:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\path\to\HCDE\tools\verify-hcde-updater.ps1 -SkipLatestRelease
+```

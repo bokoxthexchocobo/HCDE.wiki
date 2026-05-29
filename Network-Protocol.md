@@ -79,7 +79,44 @@ Current payload families documented in code/docs include:
 - server-authored world delta stream (`HCDW`) used for validation/telemetry and live authority evolution
 - shared replicated actor registry scaffold used to assign actor categories, class table ids, and reverse lookups before actor-delta v2 owns serialization
 
+## RCON (remote console)
+
+RCON shares the dedicated server's UDP game port but uses a distinct
+authenticated packet family. It is administration tooling and is kept
+fully outside gameplay authority, prediction, snapshot, and input lanes.
+
+Source of truth:
+
+- `protocol/hcde_rcon_protocol.h`
+- `src/common/engine/i_net.cpp` (server side: parse, auth, replay ring,
+  rate limiter, allowlist filter, response emit)
+- `tools/hcdercon/` (reference client)
+
+Wire summary:
+
+- transport: UDP, server's game port (default 5029 unless overridden)
+- magic + version header, opaque per-request nonce
+- authenticator: FNV-1a over `(password, nonce, command)` so the password
+  never travels in clear text
+- responses carry a `StatusOK | StatusRejected | StatusDisabled | StatusQueued`
+  enum plus a short reason string
+- replay protection: every accepted `(sender, nonce)` pair is recorded in a
+  process-lifetime ring; duplicates are rejected with `StatusRejected`
+- rate limiter: per-source auth-failure counter; sources that exceed
+  `HCDERconRateMaxFailures` within `HCDERconRateWindowMS` are silently
+  dropped. The drop counter is reported by `hcde_maintenance_surfaces`
+  as `rate-limited=` and is also accessible via
+  `I_GetHCDERconRateLimitedCount()`
+
+Operator gates (CVARs):
+
+- `sv_rcon_password` — RCON is disabled unless this is non-empty
+- `sv_rcon_allow_remote` — defaults off; loopback-only without this
+- `sv_rcon_allowlist` — whitespace-separated allowlist of command tokens.
+  `quit` / `exit` are always rejected even if listed
+
 Detailed stage notes live in:
 
 - `tests/netcode_step12/README.md`
 - `docs/HCDE_NETCODE_STAGE*.md`
+- `docs/HCDE_RCON_STATUS.md`

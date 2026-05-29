@@ -33,6 +33,8 @@ hcdeserv -server 8 -iwad C:\Games\doom2.wad -port 10666 -advertise -master hcde.
 | Dedicated launch args, master server, browser protocol | [Launcher Protocol](Launcher-Protocol) |
 | Engine netcode lanes, diagnostics, debug traces | [Network Protocol](Network-Protocol) |
 | Windows in-launcher updates | [Windows Updater](Windows-Updater) |
-| Console variables | [CVAR Reference](CVAR-Reference) |
+| Console variables | [HCDE CVAR Reference](HCDE-CVAR-Reference) |
+| Stage 1 cvars/commands added since the snapshot | [Stage 1 CVAR & Command Delta](Stage-1-CVAR-Delta) |
+| RCON, Predator, Tactical AI, taunts, framerate presets | [Engine Subsystems](Engine-Subsystems) |
 
 Repository docs under `docs/` (netcode overhaul, stage notes) complement the wiki for contributors.

@@ -2,6 +2,18 @@
 
 Generated: 2026-05-27 02:04:19 UTC
 
+> **Snapshot notice.** This page is a generated runtime snapshot. CVARs and
+> commands added after the snapshot date above are listed on
+> [Stage 1 CVAR & Command Delta](Stage-1-CVAR-Delta) until this reference
+> is regenerated (`tools/generate-cvars-doc.ps1`, then copy the output of
+> `docs/Cvars.md` into this page).
+>
+> Items already known to be added since the snapshot: `cl_gyro_*`,
+> `cl_hcde_idle_breathing_*`, `cl_hcde_nightvision_*`,
+> `sv_hcde_taunts_allowed`, `cl_hcde_taunt_*`, `sv_predator_economy_*`,
+> `sv_hcde_tactical_ai*`, `sv_rcon_*`, and `net_rewind_*`. `sv_gametype`
+> values now cover `0..5` (value `5` = Predator Economy).
+
 This reference combines source-defined CVAR inventory with the imported runtime audit snapshot.
 
 ## Coverage

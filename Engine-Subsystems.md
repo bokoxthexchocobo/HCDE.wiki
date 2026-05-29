@@ -1,79 +1,125 @@
-This page is the operator-facing index for the gameplay and netcode
-subsystems that have been wired up in HCDE on top of the GZDoom/UZDoom
-playsim. Each entry links to the in-tree design/audit doc with deeper
-detail (CVARs, state machine, on-the-wire layout, diagnostics).
+# Engine Subsystems
+
+This page is the operator-facing index for the gameplay, netcode, and tooling
+surfaces that have been wired up in HCDE on top of the GZDoom/UZDoom playsim.
+Each entry links to the in-tree status doc with deeper detail (CVARs, on-the-wire
+layout, diagnostics) and to the relevant source location.
+
+All in-tree status docs live in `docs/HCDE_*_STATUS.md`. They are the source of
+truth — this page is just an index.
 
 ## Netcode and infrastructure
 
-- **Rewind & lag compensation** — server-side rewind for hitscan and
-  short-projectile checks, replay-able input ring, and operator CVARs
-  for budget/clamping. See `docs/HCDE_REWIND.md`.
-- **RCON utility** — authenticated console-over-TCP for dedicated
-  servers, with rate-limited auth, per-command audit log, and a Python
-  smoke harness under `tests/rcon_validation/`. See `docs/HCDE_RCON.md`.
+- **Rewind & lag compensation** — server-side rewind keyframe ring used by
+  hitscan and short-projectile lag compensation. Operator surfaces:
+  `net_rewind_dump`, `net_rewind_capture_now`, `net_rewind_reset`,
+  `net_rewind_test_restore`, `net_rewind_lagcomp_probe`, `net_rewind_selfcheck`,
+  `net_rewind_selfcheck_sweep`. CVARs: `net_rewind_enable`,
+  `net_rewind_interval`, `net_rewind_depth`, `net_rewind_max_mb`.
+  Source: `src/d_net_rewind.cpp`. Hitscan integration:
+  `src/playsim/p_map.cpp` (`P_LineAttack`, `P_RailAttack`).
+  Status doc: `docs/HCDE_REWIND_SELFCHECK_STATUS.md`.
+- **RCON utility** — authenticated UDP remote console on the game port.
+  See [RCON Operator Guide](RCON-Operator-Guide). CVARs: `sv_rcon_password`,
+  `sv_rcon_allow_remote`, `sv_rcon_allowlist`. Client tool: `tools/hcdercon/`.
+  Source: `src/common/engine/i_net.cpp` and `protocol/hcde_rcon_protocol.h`.
+  Status doc: `docs/HCDE_RCON_STATUS.md`.
 - **Net diagnostics & black box** — packet ring + replayable trace files
-  emitted by `+debugtrace_enable 1`. See `Network-Protocol` and
-  `docs/HCDE_NETCODE_STAGE*.md`.
+  emitted via `debugtrace_enable 1` / `debugtrace_stream`. Operator surfaces:
+  `debugtraceopen`, `debugtrace [channel]`, `debugtraceflush`, `debugtracesave`.
+  See [Network Protocol](Network-Protocol).
+- **Maintenance & replication guard** —
+  `hcde_maintenance_surfaces` reports RCON enabled/remote state, replayed
+  packets, and rate-limited drops; `hcde_replication_guard_surfaces` reports
+  invasion mirror replication guard counters. Source:
+  `src/d_net_diag_commands.cpp`, `src/d_net_snapshot_part1.cpp`.
 
 ## Game modes
 
-- **Invasion mode** — wave-based co-op (roadmap #15). Operator guide
-  with CVARs, state machine, and spawn logic in `docs/HCDE_INVASION.md`.
-  Audit/test notes: `docs/HCDE_INVASION_AUDIT.md`,
+- **Invasion mode** — wave-based co-op (roadmap #15). CVARs are grouped under
+  `sv_invasion*` and `sv_invasionsimlod*` and documented in
+  `docs/HCDE_GAMEPLAY_SURFACE_STATUS.md` and the CVAR reference. Tests:
+  `tests/invasion_stage9/` and
   `tests/netcode_step12/f6_invasion_latejoin_replay.py`.
-- **Predator economy** — phase 1/2 scaffold and snapshot contract are
-  landed default-off; buy/currency/role gameplay remains pending.
-  See `docs/HCDE_PREDATOR_AUDIT.md` and
-  `wadsrc/static/zscript/actors/predator/`.
-- **AI Director (monster AI)** — scoping doc only at the moment;
-  defines the integration boundary for the future #13 work.
-  See `docs/HCDE_AIDIRECTOR_AUDIT.md` and
-  `wadsrc/static/zscript/actors/ai/`.
+- **Predator Economy** — `sv_gametype 5` selects this native team mode.
+  Authority fact ledger surfaces: `hcde_predator_economy_surfaces`,
+  `hcde_predator_economy_reset`, `hcde_predator_economy_fact`. CVARs:
+  `sv_predator_economy_autostart`, `sv_predator_economy_session_seconds`,
+  `sv_predator_economy_debt_seconds`,
+  `sv_predator_economy_debt_points_per_second`. See
+  [Predator Economy](Predator-Economy) and
+  `docs/HCDE_PREDATOR_ECONOMY_STATUS.md`.
+- **Tactical AI** — server-authoritative AI profile/probe scaffolding behind
+  `sv_hcde_tactical_ai`. Surfaces: `hcde_ai_surfaces`, `hcde_ai_profile`,
+  `hcde_ai_probe`. CVARs: `sv_hcde_tactical_ai_max_tier`,
+  `sv_hcde_tactical_ai_probe_limit`. See [Tactical AI](Tactical-AI) and
+  `docs/HCDE_TACTICAL_AI_STATUS.md`.
 
 ## Compatibility imports
 
-- **ID24 compatibility** — survey of which behaviours are gated by
-  existing `compat_*` flags vs. needing new ID24-specific flags.
-  See `docs/HCDE_ID24_AUDIT.md` and `docs/HCDE_ID24_COMPAT.md`.
-- **NanoBSP node builder (from Woof)** — scoping doc and
-  integration boundary for the loader at `src/d_nanobsp_loader.{cpp,h}`
-  and the nodebuilder under `src/utility/nodebuilder/nano/`.
-  See `docs/HCDE_NANOBSP_AUDIT.md`.
-- **Crispy / Nugget / Doom Retro / Predator / k8vavoom feel imports**
-  — feel/render/QoL imports tracked in their respective audits:
-  `docs/HCDE_CRISPY_VFR_AUDIT.md`, `docs/HCDE_NUGGET_FEEL_AUDIT.md`,
-  `docs/HCDE_DOOM_RETRO_AUDIT.md`,
-  `docs/HCDE_RENDERING_K8VAVOOM_AUDIT.md`. The shared boundary doc is
-  `docs/HCDE_FEATURE_IMPORTS.md`.
+- **ID24 / MBF21 / Dehacked compatibility surface** — the `compat_*` gating
+  inventory plus XLAT entries for Eternity/EDGE. Surface command:
+  `hcde_compat_surfaces`. Status doc:
+  `docs/HCDE_COMPATIBILITY_SURFACE_STATUS.md`.
+- **International Doom surface** — locale/font surface for the international
+  Doom mods. Surface command: `hcde_international_surfaces`. Status doc:
+  `docs/HCDE_INTERNATIONAL_DOOM_SURFACE_STATUS.md`.
 
-## Client feel and QoL
+## Client feel and presentation
 
-- **Killfeed** — client-side kill ticker. See
-  `src/hcde_killfeed.{cpp,h}` and the related ZScript in
-  `wadsrc/static/zscript/`.
-- **Gyro / input feel** — controller gyro support and input-feel
-  smoothing. See `src/i_input_gyro.{cpp,h}` and
-  `src/i_input_feel.cpp`.
-- **Smooth view pain** — pain-flash smoothing on the SW renderer.
-  See `src/r_view_pain_smooth.cpp`.
-- **Taunts** — voice-line taunts wired through the gameplay layer.
-  See `src/g_taunt.cpp`.
+- **Gyro input** — controller gyro look samples. CVARs: `cl_gyro_enable`,
+  `cl_gyro_invert_yaw`, `cl_gyro_invert_pitch`, `cl_gyro_sensitivity_yaw`,
+  `cl_gyro_sensitivity_pitch`. Sample CCMD: `hcde_gyro_sample <yaw> <pitch>`.
+  Source: `src/g_game.cpp` (queued and drained inside `G_BuildTiccmd`).
+- **Idle breathing weapon bob** — adds slow, low-amplitude breathing to the
+  weapon sprite (2D and 3D bob paths). CVARs: `cl_hcde_idle_breathing_amount`,
+  `cl_hcde_idle_breathing_speed`. Source: `src/playsim/p_pspr.cpp`.
+- **Night vision blend** — adjustable low-light overlay. CVARs:
+  `cl_hcde_nightvision_lowlight`, `cl_hcde_nightvision_alpha`.
+  Source: `src/rendering/2d/v_blend.cpp`.
+- **Skin taunts** — `hcde_taunt [variant]`. CVARs: `sv_hcde_taunts_allowed`,
+  `cl_hcde_taunt_cooldown_tics`, `cl_hcde_taunt_volume`. Surface command:
+  `hcde_taunt_surfaces`. See [Skin Taunts](Skin-Taunts) and
+  `docs/HCDE_SKIN_TAUNT_STATUS.md`.
+- **Framerate presets** — `hcde_crispy_framerate_preset <35|60|70|uncapped>`
+  configures `cl_capfps`, `vid_maxfps`, and `r_ticstability` together. See
+  [Framerate Presets](Framerate-Presets) and
+  `docs/HCDE_CRISPY_FRAMERATE_STATUS.md`. Presentation-only — fixed-tic
+  playsim still runs at 35 Hz.
+- **Input/feel surface inventory** — `hcde_input_feel_surfaces` enumerates the
+  existing player-feel hooks (crouch, autoaim, death camera, quake/shake API).
+  Status doc: `docs/HCDE_INPUT_FEEL_SURFACE_STATUS.md`.
+- **Presentation surface inventory** — `hcde_presentation_surfaces` enumerates
+  the renderer/timing knobs. Status doc:
+  `docs/HCDE_PRESENTATION_SURFACE_STATUS.md`.
+
+## Tooling
+
+- **Dedicated server GUI** — `hcdeserv` Windows UI auto-applies setting changes
+  via cached last-applied values. Source:
+  `src/common/platform/win32/i_mainwindow.{cpp,h}`. Status doc:
+  `docs/HCDE_DEDICATED_SERVER_UI_STATUS.md`.
+- **Updater** — `tools/package-hcde-prerelease.ps1` packages a release with
+  `SHA256SUMS.txt`; `tools/verify-hcde-updater.ps1` validates trusted URLs,
+  selects the runtime zip, downloads `SHA256SUMS.txt`, and checks the
+  selected asset hash before extraction. See
+  [Windows Updater](Windows-Updater) and
+  `docs/HCDE_UPDATER_REVIEW_STATUS.md`.
 
 ## Validation
 
-Each subsystem has a Python validation harness under `tests/`:
+Each subsystem has either a Python smoke harness or an in-engine surface
+command. The shipped harnesses are:
 
-| Subsystem    | Test directory                       |
-| ------------ | ------------------------------------ |
-| RCON         | `tests/rcon_validation/`             |
-| Rewind       | `tests/netcode_step12/replay_blackbox.py` |
-| Invasion     | `tests/invasion_stage9/` and `tests/netcode_step12/f6_invasion_latejoin_replay.py` |
-| ID24 compat  | `tests/id24_validation/`             |
-| NanoBSP      | `tests/nanobsp_validation/`          |
-| Doom Retro   | `tests/doomretro_validation/`        |
-| Predator     | `tests/predator_validation/`         |
-| AI Director  | `tests/aidirector_validation/`       |
+| Subsystem              | Test location                                            |
+| ---------------------- | -------------------------------------------------------- |
+| Netcode soak           | `tests/netcode_step12/`                                  |
+| Invasion (stage 9)     | `tests/invasion_stage9/`                                 |
+| Invasion late-join     | `tests/netcode_step12/f6_invasion_latejoin_replay.py`    |
 
 The smoke harnesses launch `hcdeserv.exe` and `hcde.exe` from the
 `build/RelWithDebInfo` tree; see `tests/netcode_step12/README.md` for
 the conventions they share.
+
+For runtime-only checks, every gameplay surface has an `hcde_*_surfaces`
+console command — see [Operator Surfaces Index](Operator-Surfaces).
