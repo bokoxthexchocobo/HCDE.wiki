@@ -1,5 +1,3 @@
-# Engine Subsystems
-
 This page is the operator-facing index for the gameplay and netcode
 subsystems that have been wired up in HCDE on top of the GZDoom/UZDoom
 playsim. Each entry links to the in-tree design/audit doc with deeper
