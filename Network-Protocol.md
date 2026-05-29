@@ -1,3 +1,5 @@
+# Network Protocol
+
 During dedicated join, HCDE negotiates and uses multiple lanes:
 
 - connect negotiation magic: `HCD3` (service connect)
@@ -79,6 +81,5 @@ Current payload families documented in code/docs include:
 
 Detailed stage notes live in:
 
-- `docs/HCDE_NETCODE_OVERHAUL.md`
 - `tests/netcode_step12/README.md`
 - `docs/HCDE_NETCODE_STAGE*.md`

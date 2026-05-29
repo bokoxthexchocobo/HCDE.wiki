@@ -1,3 +1,5 @@
+# Building
+
 ### Requirements
 
 - CMake `>= 3.16`

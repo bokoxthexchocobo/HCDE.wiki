@@ -1,3 +1,7 @@
+# HCDE CVAR Reference
+
+Generated: 2026-05-27 02:04:19 UTC
+
 This reference combines source-defined CVAR inventory with the imported runtime audit snapshot.
 
 ## Coverage
@@ -8566,6 +8570,21 @@ This section is generated from CVAR, CUSTOM_CVAR, CVARD, CUSTOM_CVARD, and named
 - Macro: `CVAR`
 - Ref symbol: `same as cvar name`
 - Source: `src/rendering/swrenderer/scene/r_translucent_pass.cpp:52`
+- Present in runtime snapshot: No
+- Runtime snapshot value: `n/a`
+
+### `r_fullbright_overrides`
+
+- Description: Enables HCDE's International Doom-style brightmap-aware
+  fullbright sprite override path. When enabled, GLDEFS `fullbright` texture
+  metadata can force sprite fullbright in hardware and software renderers;
+  GLDEFS `disablefullbright` still wins for opt-out rotations/brightmaps.
+- Type: `Bool`
+- Source default: `false`
+- Source flags: `CVAR_ARCHIVE | CVAR_GLOBALCONFIG`
+- Macro: `CUSTOM_CVAR`
+- Ref symbol: `same as cvar name`
+- Source: `src/d_main.cpp`
 - Present in runtime snapshot: No
 - Runtime snapshot value: `n/a`
 
@@ -18413,4 +18432,1012 @@ This section is generated from CVAR, CUSTOM_CVAR, CVARD, CUSTOM_CVARD, and named
 - Modified flag (`M`): No
 - Ignored flag (`X`): No
 - Set/get tested: Yes (set/get sweep)
-- Set/g
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_fastmonsters`
+
+- Description: Flag alias backed by dmflags.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_flooddelay`
+
+- Description: Likely controls flooddelay behavior for server.
+- Current value: `1.5`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_forcerespawn`
+
+- Description: Flag alias backed by dmflags.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_forcerespawntime`
+
+- Description: Likely controls forcerespawntime behavior for server.
+- Current value: `30`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_forcewater`
+
+- Description: Likely controls forcewater behavior for server.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_fragexitswitch`
+
+- Description: Likely controls fragexitswitch behavior for server.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_fraglimit`
+
+- Description: Likely controls fraglimit behavior for server.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_freelook`
+
+- Description: Likely controls freelook behavior for server.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_friendlyfire`
+
+- Description: Likely controls friendlyfire behavior for server.
+- Current value: `1`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_friendlymonsterfire`
+
+- Description: Likely controls friendlymonsterfire behavior for server.
+- Current value: `1`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_gametype`
+
+- Description: Server setting: Game Type
+- Current value: `0`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_globalspectatorchat`
+
+- Description: Likely controls globalspectatorchat behavior for server.
+- Current value: `1`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_gravity`
+
+- Description: Server setting: Gravity
+- Current value: `800`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_hostname`
+
+- Description: Server setting: Hostname
+- Current value: `Untitled Odamex Server`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_infiniteammo`
+
+- Description: Flag alias backed by dmflags.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_intermissionlimit`
+
+- Description: Likely controls intermissionlimit behavior for server.
+- Current value: `10`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_itemrespawntime`
+
+- Description: Likely controls itemrespawntime behavior for server.
+- Current value: `30`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_itemsrespawn`
+
+- Description: Likely controls itemsrespawn behavior for server.
+- Current value: `0`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_keepkeys`
+
+- Description: Likely controls keepkeys behavior for server.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_maxclients`
+
+- Description: Likely controls maxclients behavior for server.
+- Current value: `4`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_maxcorpses`
+
+- Description: Likely controls maxcorpses behavior for server.
+- Current value: `200`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_maxplayers`
+
+- Description: Server setting: Max Players
+- Current value: `4`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_maxplayersperteam`
+
+- Description: Likely controls maxplayersperteam behavior for server.
+- Current value: `3`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_maxrate`
+
+- Description: Likely controls maxrate behavior for server.
+- Current value: `200`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_maxunlagtime`
+
+- Description: Likely controls maxunlagtime behavior for server.
+- Current value: `1`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_monsterdamage`
+
+- Description: Likely controls monsterdamage behavior for server.
+- Current value: `1`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_monstershealth`
+
+- Description: Likely controls monstershealth behavior for server.
+- Current value: `1`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_monstersrespawn`
+
+- Description: Likely controls monstersrespawn behavior for server.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_motd`
+
+- Description: Server setting: MOTD
+- Current value: `Welcome to Odamex`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_natport`
+
+- Description: Server setting: NAT Port
+- Current value: `0`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_nextmap`
+
+- Description: Likely controls nextmap behavior for server.
+- Current value: ``
+- Raw flag field: "-"
+- Archive: No
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: No (write-protected in flag map)
+- Set/get result: Not applicable
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_nomonsters`
+
+- Description: Flag alias backed by dmflags.
+- Current value: `0`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_playerbeacons`
+
+- Description: Likely controls playerbeacons behavior for server.
+- Current value: `0`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_respawnsuper`
+
+- Description: Flag alias backed by dmflags2.
+- Current value: `0`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_scorelimit`
+
+- Description: Likely controls scorelimit behavior for server.
+- Current value: `5`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_sharekeys`
+
+- Description: Likely controls sharekeys behavior for server.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_showplayerpowerups`
+
+- Description: Likely controls showplayerpowerups behavior for server.
+- Current value: `0`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_shufflemaplist`
+
+- Description: Likely controls shufflemaplist behavior for server.
+- Current value: `0`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_skill`
+
+- Description: Likely controls skill behavior for server.
+- Current value: `3`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_spawndelaytime`
+
+- Description: Likely controls spawndelaytime behavior for server.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_splashfactor`
+
+- Description: Likely controls splashfactor behavior for server.
+- Current value: `1`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_startmapscript`
+
+- Description: Likely controls startmapscript behavior for server.
+- Current value: ``
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_startwadscript`
+
+- Description: Likely controls startwadscript behavior for server.
+- Current value: ``
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_teamsinplay`
+
+- Description: Likely controls teamsinplay behavior for server.
+- Current value: `2`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_teamspawns`
+
+- Description: Likely controls teamspawns behavior for server.
+- Current value: `1`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_ticbuffer`
+
+- Description: Likely controls ticbuffer behavior for server.
+- Current value: `1`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_timelimit`
+
+- Description: Likely controls timelimit behavior for server.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_unblockfriendly`
+
+- Description: Likely controls unblockfriendly behavior for server.
+- Current value: `0`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_unblockplayers`
+
+- Description: Likely controls unblockplayers behavior for server.
+- Current value: `0`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_upnp`
+
+- Description: Likely controls upnp behavior for server.
+- Current value: `0`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_upnp_description`
+
+- Description: Likely controls upnp description behavior for server.
+- Current value: ``
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_upnp_discovertimeout`
+
+- Description: Likely controls upnp discovertimeout behavior for server.
+- Current value: `2000`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_upnp_externalip`
+
+- Description: Likely controls upnp externalip behavior for server.
+- Current value: ``
+- Raw flag field: "-"
+- Archive: No
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: No (write-protected in flag map)
+- Set/get result: Not applicable
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_upnp_internalip`
+
+- Description: Likely controls upnp internalip behavior for server.
+- Current value: `192.168.1.120`
+- Raw flag field: "-"
+- Archive: No
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: No (write-protected in flag map)
+- Set/get result: Not applicable
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_usemasters`
+
+- Description: Likely controls usemasters behavior for server.
+- Current value: `0`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_vote_countabs`
+
+- Description: Likely controls vote countabs behavior for server.
+- Current value: `1`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_vote_majority`
+
+- Description: Likely controls vote majority behavior for server.
+- Current value: `0.5`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_vote_speccall`
+
+- Description: Likely controls vote speccall behavior for server.
+- Current value: `1`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_vote_specvote`
+
+- Description: Likely controls vote specvote behavior for server.
+- Current value: `1`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_vote_timelimit`
+
+- Description: Likely controls vote timelimit behavior for server.
+- Current value: `30`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_vote_timeout`
+
+- Description: Likely controls vote timeout behavior for server.
+- Current value: `60`
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_warmup`
+
+- Description: Likely controls warmup behavior for server.
+- Current value: `0`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_warmup_autostart`
+
+- Description: Likely controls warmup autostart behavior for server.
+- Current value: `1`
+- Raw flag field: "A  L"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_weapondamage`
+
+- Description: Likely controls weapondamage behavior for server.
+- Current value: `1`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `sv_weapondrop`
+
+- Description: Flag alias backed by dmflags2.
+- Current value: `0`
+- Raw flag field: "A S"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
+### `sv_weaponstay`
+
+- Description: Flag alias backed by dmflags.
+- Current value: `1`
+- Raw flag field: "A SL"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: Yes (latched message observed during set pass)
+- Write-protected message observed in sweep: No
+
+### `waddirs`
+
+- Description: Likely controls waddirs.
+- Current value: ``
+- Raw flag field: "A"
+- Archive: Yes
+- Scope/type: Local/General
+- Mutability: Writable now
+- Modified flag (`M`): No
+- Ignored flag (`X`): No
+- Set/get tested: Yes (set/get sweep)
+- Set/get result: OK
+- Latched behavior observed: No
+- Write-protected message observed in sweep: No
+
