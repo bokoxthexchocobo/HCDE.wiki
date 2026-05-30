@@ -1,5 +1,3 @@
-# Skin Taunts
-
 `hcde_taunt` plays the local player's skin-resolved voice taunt sound on
 `CHAN_VOICE`. Taunts are a cosmetic player-sound feature and intentionally
 do not affect gameplay state.
