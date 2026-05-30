@@ -1,5 +1,3 @@
-# Operator Surfaces Index
-
 Every HCDE subsystem exposes a `*_surfaces` or `net_rewind_*` console
 command that prints its current state and the boundary it is allowed to
 operate within. Run any of these from the dedicated-server console (or
