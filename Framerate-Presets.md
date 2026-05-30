@@ -1,5 +1,3 @@
-# Framerate Presets
-
 HCDE already has fixed-tic playsim (35 Hz) plus renderer interpolation.
 The Crispy-style framerate work is exposed as **presentation presets** over
 the existing timing controls — it never touches the simulation loop.
