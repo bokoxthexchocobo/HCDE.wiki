@@ -1,5 +1,3 @@
-# Tactical AI
-
 The Tactical AI surface (Step 13 of the stage-1 roadmap) is a
 server-authoritative scaffolding layer. C++ exposes deterministic tier
 profiles and live probes; future ZScript or playsim behavior consumes
