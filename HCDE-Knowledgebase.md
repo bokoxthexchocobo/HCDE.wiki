@@ -2,6 +2,13 @@
 
 How-to guides and reference documentation for HCDE.
 
+## Recent updates
+
+- **Windows desktop OpenGL is auto-routed to OpenGL ES.** Vulkan stays the default; stale `vid_preferbackend 0` configs no longer black-screen after the splash. Tracked in [issue #31](https://github.com/bokoxthexchocobo/HCDE/issues/31).
+- **Visible startup status during slow launches.** Big ZDL/single-player mod stacks now keep an "HCDE is loading…" window on screen during ZDL parsing, IWAD selection, mod scan, compat patching, and archive mounting.
+- **NanoBSP loader and Eternity Spatial Audio facade landed** ([#4](https://github.com/bokoxthexchocobo/HCDE/issues/4), [#3](https://github.com/bokoxthexchocobo/HCDE/issues/3)). Surfaces: `hcde_nanobsp_loader`, `r_nanobsp_status`, `snd_backend eternity`, `snd_eternity_status`.
+- **Invasion announcements polished.** "Prepare for Invasion! Wave 1 starting in 5,4,3,2,1.. BEGIN!" on the first wave, `Wave N starting in 5,4,3,2,1.. BEGIN!` on later waves, and `Wave N complete!` between waves; `BEGIN!` is highlighted.
+
 ## How-to
 
 - [Getting Started](Getting-Started) — build, host, and join a dedicated server
